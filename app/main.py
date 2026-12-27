@@ -4,7 +4,7 @@ from fastapi.staticfiles import StaticFiles
 from app.config import settings
 from app.routers import (
     auth, users, products, categories, clients,
-    offers, stats, parts, assemblies, quotes, projects, inventory, uploads, reports
+    offers, stats, parts, assemblies, quotes, projects, inventory, uploads, reports, cars
 )
 from app.routers import settings as settings_router
 from app.routers import step_definitions
@@ -42,6 +42,7 @@ app.include_router(settings_router.router, prefix="/api/settings", tags=["Settin
 app.include_router(uploads.router,     prefix="/api/uploads",     tags=["Uploads"])
 app.include_router(reports.router,          prefix="/api/reports",          tags=["Reports"])
 app.include_router(step_definitions.router, prefix="/api/step-definitions", tags=["StepDefinitions"])
+app.include_router(cars.router,               prefix="/api/cars",             tags=["Cars"])
 
 
 @app.get("/health")

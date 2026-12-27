@@ -13,3 +13,4 @@ from app.models.setting import Setting
 from app.models.branding_asset import BrandingAsset
 from app.models.uploaded_file import UploadedFile
 from app.models.production_step_definition import ProductionStepDefinition
+from app.models.car import Car
