@@ -31,6 +31,7 @@ class Project(Base):
     activity = Column(JSON, default=list)  # [{"id","action","user","timestamp"}]
     steps_completed = Column(JSON, default=list)  # [stepId, ...] — per-project production step completion
     steps_total = Column(Integer, default=0)      # cached total step count for quick progress in list view
+    laser_progress = Column(JSON, default=dict)   # {partId: {"cut": int, "by": str, "at": iso}} — laser cutting done in the app
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
 

@@ -24,6 +24,8 @@ class PartCreate(BaseModel):
     physicalLocation: str = ""
     drawingLocation: str = ""
     requiresLaserCutting: bool = False
+    material: str = ""
+    thickness: Optional[float] = None
     weldingDrawingLocation: str = ""
     bendingDrawingLocation: str = ""
     cadLocation: str = ""
@@ -56,6 +58,8 @@ class PartUpdate(BaseModel):
     physicalLocation: Optional[str] = None
     drawingLocation: Optional[str] = None
     requiresLaserCutting: Optional[bool] = None
+    material: Optional[str] = None
+    thickness: Optional[float] = None
     weldingDrawingLocation: Optional[str] = None
     bendingDrawingLocation: Optional[str] = None
     cadLocation: Optional[str] = None
@@ -90,6 +94,8 @@ def part_to_dict(p: Part) -> dict:
         "physicalLocation": p.physical_location or "",
         "drawingLocation": p.drawing_location or "",
         "requiresLaserCutting": p.requires_laser_cutting or False,
+        "material": p.material or "",
+        "thickness": p.thickness,
         "weldingDrawingLocation": p.welding_drawing_location or "",
         "bendingDrawingLocation": p.bending_drawing_location or "",
         "cadLocation": p.cad_location or "",
@@ -154,6 +160,8 @@ def create_part(
         physical_location=body.physicalLocation,
         drawing_location=body.drawingLocation,
         requires_laser_cutting=body.requiresLaserCutting,
+        material=body.material,
+        thickness=body.thickness,
         welding_drawing_location=body.weldingDrawingLocation,
         bending_drawing_location=body.bendingDrawingLocation,
         cad_location=body.cadLocation,
@@ -215,6 +223,11 @@ def update_part(
         p.drawing_location = body.drawingLocation
     if body.requiresLaserCutting is not None:
         p.requires_laser_cutting = body.requiresLaserCutting
+    if body.material is not None:
+        p.material = body.material
+    # thickness is sent with every save from the form; null clears it
+    if "thickness" in body.model_fields_set:
+        p.thickness = body.thickness
     if body.weldingDrawingLocation is not None:
         p.welding_drawing_location = body.weldingDrawingLocation
     if body.bendingDrawingLocation is not None:
