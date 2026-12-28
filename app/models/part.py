@@ -27,6 +27,8 @@ class Part(Base):
     location = Column(String(200), default="")                    # physical location
     physical_location = Column(String(300), default="")
     requires_laser_cutting = Column(Boolean, default=False)
+    material = Column(String(100), default="")                    # e.g. "DC01", "Inox 304" — for grouping laser jobs
+    thickness = Column(Float, nullable=True)                      # sheet thickness in mm
     welding_drawing_location = Column(String(500), default="")
     bending_drawing_location = Column(String(500), default="")
     cad_location = Column(String(500), default="")
